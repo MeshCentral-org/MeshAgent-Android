@@ -348,6 +348,15 @@ class MeshAgent(host: String, certHash: String, devGroupId: String) : WebSocketL
     }
 
     // MARK: - Messages From the Server
+    // Only allow web links, so the server can't start calls or open other apps.
+    private fun openLink(json: JSONObject) {
+        val url = json.optString("url")
+        if ((url.startsWith("https://") || url.startsWith("http://")) &&
+            AgentController.openServerLink(url, json.optString("username"))) {
+            logServerEventEx(20, JSONArray().put(url), "Opening: $url", json)
+        }
+    }
+
     private fun processAgentData(jsonStr: String) {
         try {
             val json = JSONObject(jsonStr)
@@ -404,12 +413,7 @@ class MeshAgent(host: String, certHash: String, devGroupId: String) : WebSocketL
                     sendNetworkUpdate(true)
                 }
                 "openUrl" -> {
-                    // Only allow web links, so the server can't start calls or open other apps.
-                    val xurl = json.optString("url")
-                    if ((xurl.startsWith("https://") || xurl.startsWith("http://")) &&
-                        AgentController.openServerLink(xurl, json.optString("username"))) {
-                        logServerEventEx(20, JSONArray().put(xurl), "Opening: $xurl", json)
-                    }
+                    openLink(json)
                 }
                 "msg" -> {
                     var msgtype = json.getString("type")
@@ -419,6 +423,10 @@ class MeshAgent(host: String, certHash: String, devGroupId: String) : WebSocketL
                         }
                         "getclip", "setclip" -> {
                             AgentController.handleClipboard(this, json)
+                        }
+                        "openUrl" -> {
+                            // MeshCentral's web address and custom chat buttons send links this way.
+                            openLink(json)
                         }
                         "tunnel" -> {
                             // The server wants to open a session. value is the address, usage is the type of session,

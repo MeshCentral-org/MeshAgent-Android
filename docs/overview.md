@@ -67,7 +67,7 @@ MeshCentral shows four folders: `Sdcard`, `Images`, `Audio` and `Videos`.
 
 ### Chat and links
 
-When an operator starts a chat, the server sends a link and the app opens it in the browser. If Mesh Agent is in the background, it usually shows a notification to tap instead. With the accessibility service on and the device in use, the link opens straight away. Only `http` and `https` links are accepted.
+When an operator starts a chat, the server sends a link and the app opens it in the browser. Custom chat buttons work the same way. If Mesh Agent is in the background, it usually shows a notification to tap instead. With the accessibility service on and the device in use, the link opens straight away. Only `http` and `https` links are accepted.
 
 ### Push messages
 
