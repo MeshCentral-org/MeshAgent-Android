@@ -1,0 +1,4 @@
+# Settings for the documentation site on GitHub Pages.
+title: Mesh Agent for Android
+description: Remote support for Android devices through your own MeshCentral server
+theme: jekyll-theme-primer

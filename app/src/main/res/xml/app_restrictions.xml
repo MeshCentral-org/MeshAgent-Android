@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<restrictions xmlns:android="http://schemas.android.com/apk/res/android">
+    <restriction android:key="ConnectionString" android:title="MeshCentral pairing link" android:restrictionType="string" />
+    <restriction android:key="DeviceName" android:title="Device name" android:restrictionType="string" />
+    <restriction android:key="AutoConnect" android:title="Automatically connect" android:restrictionType="bool" />
+    <restriction android:key="AutoAcceptSessions" android:title="Automatically accept sessions" android:restrictionType="bool" />
+    <restriction android:key="AllowScreenSessions" android:title="Allow screen sharing" android:restrictionType="bool" />
+    <restriction android:key="AllowFileSessions" android:title="Allow file sessions" android:restrictionType="bool" />
+    <restriction android:key="AllowUnattendedAccess" android:title="Allow unattended access" android:restrictionType="bool" />
+    <restriction android:key="AllowRemoteControl" android:title="Allow remote touch control" android:restrictionType="bool" />
+    <restriction android:key="ShowScreenSharingGuideOnLaunch" android:title="Show screen-sharing guide on launch" android:restrictionType="bool" />
+    <restriction android:key="LaunchOnStartup" android:title="Start Mesh Agent after device restart" android:restrictionType="bool" />
+    <restriction android:key="ShowActiveSessions" android:title="Show a notification while an operator is connected" android:restrictionType="bool" />
+    <restriction android:key="AllowDisconnect" android:title="Allow the user to disconnect the agent" android:restrictionType="bool" />
+</restrictions>

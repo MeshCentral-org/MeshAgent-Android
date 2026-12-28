@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "274241608720",
+    "project_id": "meshcentral-relay",
+    "storage_bucket": "meshcentral-relay.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:274241608720:android:562271abac550285eefe95",
+        "android_client_info": {
+          "package_name": "com.thedevryan.meshagent"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBZwCwLOirZ9WSIu5KBYcNzCftmV19h9Ks"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

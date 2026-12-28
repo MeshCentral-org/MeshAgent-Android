@@ -1,0 +1,12 @@
+<resources>
+    <color name="home_screen">#0B0B0D</color>
+    <color name="home_card">#161618</color>
+    <color name="home_line">#2C2C30</color>
+    <color name="home_text">#F1F1F4</color>
+    <color name="home_secondary">#A1A1AA</color>
+    <color name="home_fill">#252529</color>
+    <color name="home_blue">#0A84FF</color>
+    <color name="home_red">#FF453A</color>
+    <color name="home_green">#30D158</color>
+    <color name="home_destructive_fill">#412322</color>
+</resources>

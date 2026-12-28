@@ -1,0 +1,96 @@
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+    id 'com.google.gms.google-services'
+}
+
+android {
+    compileSdk 36
+
+    defaultConfig {
+        targetSdk 36
+        applicationId "com.thedevryan.meshagent"
+        minSdk 24
+        versionCode 43
+        versionName "1.0.7"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // Build with -PmeshEnterpriseEnforced=true to keep unattended access always on.
+        def enterpriseEnforced = (project.findProperty("meshEnterpriseEnforced") ?: "false").toString().toBoolean()
+        buildConfigField "boolean", "ENTERPRISE_ENFORCED", enterpriseEnforced.toString()
+
+        // Build with -PmeshAllFilesAccess=true to ask for All files access. Google Play restricts it,
+        // so the normal build just repeats the INTERNET permission instead.
+        def allFilesAccess = (project.findProperty("meshAllFilesAccess") ?: "false").toString().toBoolean()
+        buildConfigField "boolean", "ALL_FILES_ACCESS", allFilesAccess.toString()
+        manifestPlaceholders["allFilesAccessPermission"] = allFilesAccess ? "android.permission.MANAGE_EXTERNAL_STORAGE" : "android.permission.INTERNET"
+    }
+
+    // GitHub Actions gives us the signing key here. Android Studio asks for it instead.
+    def releaseKeystore = System.getenv("ANDROID_KEYSTORE_PATH")
+    signingConfigs {
+        if (releaseKeystore) {
+            release {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+        }
+        release {
+            // Shrink and obfuscate the code.
+            minifyEnabled true
+
+            // Leave out images and text the app doesn't use.
+            shrinkResources true
+
+            // Android's own rules, plus ours.
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            if (releaseKeystore) signingConfig signingConfigs.release
+
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+    namespace 'com.meshcentral.agent'
+    // The unit tests are in the tests folder at the top of the project.
+    sourceSets {
+        test.java.srcDirs = ["$rootDir/tests"]
+    }
+}
+
+dependencies {
+    //noinspection GradleDependency
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.navigation:navigation-fragment-ktx:2.7.7'
+    implementation 'androidx.navigation:navigation-ui-ktx:2.7.7'
+    implementation 'com.github.yuriy-budiyev:code-scanner:2.3.2'
+    implementation 'com.karumi:dexter:6.2.2'
+    implementation 'com.squareup.okhttp3:okhttp:4.9.0'
+    implementation 'com.madgag.spongycastle:bcpkix-jdk15on:1.58.0.0'
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+    implementation 'com.google.firebase:firebase-messaging:23.4.1'
+    implementation 'com.google.firebase:firebase-core:21.1.1'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.preference:preference-ktx:1.2.1'
+    implementation 'com.google.firebase:firebase-installations-ktx:17.2.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}

@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/home_screen">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="14dp">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            style="@style/MeshHomePrimaryText"
+            android:text="Mesh Agent"
+            android:layout_weight="1"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:accessibilityHeading="true" />
+        <ImageButton
+            android:id="@+id/homeSettingsButton"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/home_gear"
+            android:src="@drawable/ic_baseline_settings_24"
+            android:tint="@color/home_text"
+            android:contentDescription="@string/settings" />
+    </LinearLayout>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="false"
+        android:clipToPadding="false"
+        android:paddingHorizontal="20dp"
+        android:paddingBottom="14dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/connectionCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/MeshHomeCard">
+                <LinearLayout
+                    android:id="@+id/connectionCardContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            style="@style/MeshHomeSecondaryText"
+                            android:text="Connection status"
+                            android:layout_weight="1" />
+                        <View
+                            android:id="@+id/connectionDot"
+                            android:layout_width="9dp"
+                            android:layout_height="9dp"
+                            android:importantForAccessibility="no" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/connectionHero"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:layout_marginTop="20dp">
+                        <ImageView
+                            android:id="@+id/mainImageView"
+                            android:layout_width="88dp"
+                            android:layout_height="88dp"
+                            android:src="@drawable/ic_notification"
+                            android:importantForAccessibility="no"
+                            android:padding="17dp" />
+                        <LinearLayout
+                            android:id="@+id/connectionWords"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="center"
+                            android:layout_marginTop="12dp">
+                            <TextView
+                                android:id="@+id/agentStatusTextview"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                style="@style/MeshHomePrimaryText"
+                                android:gravity="center"
+                                android:textSize="26sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:id="@+id/connectionDetail"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                style="@style/MeshHomeSecondaryText"
+                                android:gravity="center"
+                                android:layout_marginTop="8dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <View
+                        android:id="@+id/serverDivider"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/home_line"
+                        android:layout_marginTop="18dp"
+                        android:layout_marginBottom="14dp" />
+                    <LinearLayout
+                        android:id="@+id/serverRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:src="@drawable/ic_home_server"
+                            android:importantForAccessibility="no"
+                            android:layout_marginEnd="12dp"
+                            app:tint="@color/home_blue" />
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <TextView
+                                android:id="@+id/serverTitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                style="@style/MeshHomeSecondaryText"
+                                android:text="Server" />
+                            <TextView
+                                android:id="@+id/serverNameTextView"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                style="@style/MeshHomePrimaryText"
+                                android:layout_marginTop="3dp"
+                                android:textIsSelectable="true" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <LinearLayout
+                android:id="@+id/deviceCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="20dp">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/MeshHomeSecondaryText"
+                    android:text="Device information"
+                    android:layout_marginBottom="9dp"
+                    android:accessibilityHeading="true" />
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/MeshHomeCard">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:src="@drawable/ic_home_phone"
+                            android:importantForAccessibility="no"
+                            android:padding="10dp"
+                            android:background="@drawable/home_icon_tile"
+                            android:layout_marginEnd="12dp" />
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <TextView
+                                android:id="@+id/deviceName"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                style="@style/MeshHomePrimaryText" />
+                            <TextView
+                                android:id="@+id/deviceModel"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                style="@style/MeshHomeSecondaryText"
+                                android:layout_marginTop="4dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/home_line"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="12dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            style="@style/MeshHomeSecondaryText"
+                            android:text="Hardware identifier"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="10dp" />
+                        <TextView
+                            android:id="@+id/deviceIdentifier"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/MeshHomePrimaryText"
+                            android:gravity="end" />
+                    </LinearLayout>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/home_line"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="12dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            style="@style/MeshHomeSecondaryText"
+                            android:text="Operating system"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="10dp" />
+                        <TextView
+                            android:id="@+id/deviceSystem"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/MeshHomePrimaryText"
+                            android:gravity="end" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/sessionCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="20dp"
+                android:visibility="gone">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/MeshHomeSecondaryText"
+                    android:text="Sessions"
+                    android:layout_marginBottom="9dp"
+                    android:accessibilityHeading="true" />
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/MeshHomeCard">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:src="@drawable/ic_home_display"
+                            android:importantForAccessibility="no"
+                            android:padding="10dp"
+                            android:background="@drawable/home_icon_tile"
+                            android:layout_marginEnd="12dp"
+                            app:tint="@color/home_blue" />
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <TextView
+                                android:id="@+id/sessionTitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                style="@style/MeshHomePrimaryText" />
+                            <TextView
+                                android:id="@+id/sessionSummary"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                style="@style/MeshHomeSecondaryText"
+                                android:layout_marginTop="4dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/sessionStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/MeshHomeSecondaryText"
+                        android:layout_marginTop="12dp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/startSharingButton"
+                        style="@style/MeshHomeButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/sharescreen"
+                        android:visibility="gone" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/stopSharingButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/MeshHomeButton"
+                        android:text="@string/stopsharescreen"
+                        android:layout_marginTop="12dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="12dp">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/agentActionButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/MeshHomeButton"
+            android:text="@string/setup_server" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/manualSetupButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/MeshManualSetupButton"
+            android:text="@string/manual_setup"
+            android:layout_marginTop="8dp"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

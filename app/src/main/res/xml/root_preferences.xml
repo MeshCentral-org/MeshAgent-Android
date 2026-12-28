@@ -1,0 +1,97 @@
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory
+        app:title="Connection"
+        app:layout="@layout/home_preference_section">
+        <Preference
+            app:layout="@layout/home_preference_row"
+            app:icon="@drawable/ic_home_server"
+            app:key="server_configuration"
+            app:title="Server Configuration" />
+        <SwitchPreferenceCompat
+            app:layout="@layout/home_preference_row"
+            app:key="pref_autoconnect"
+            app:title="@string/automatic_connection"
+            app:summaryOn="@string/automatically_connect_to_server"
+            app:summaryOff="@string/only_connect_when_requested"
+            app:defaultValue="false"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            app:layout="@layout/home_preference_row"
+            app:key="pref_autoconsent"
+            app:title="@string/automatic_consent"
+            app:summaryOn="@string/automatically_give_consent_to_remote_agent"
+            app:summaryOff="@string/always_ask_for_consent_when_remote_agent_connects"
+            app:defaultValue="false"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Device startup and remote support" app:layout="@layout/home_preference_section">
+        <Preference app:layout="@layout/home_preference_row" app:key="notification_settings" app:title="Notification Settings" />
+        <Preference app:layout="@layout/home_preference_row" app:icon="@drawable/ic_home_display" app:key="screen_sharing_guide" app:title="View Screen Sharing Guide" />
+        <SwitchPreferenceCompat
+            app:layout="@layout/home_preference_row"
+            app:key="pref_launch_on_startup"
+            app:title="Launch on startup"
+            app:summary="@string/launch_on_startup_summary"
+            app:defaultValue="false" />
+        <SwitchPreferenceCompat
+            app:layout="@layout/home_preference_row"
+            app:key="pref_remote_control"
+            app:title="Allow remote touch"
+            app:summary="Ask before allowing an operator to tap and swipe during a screen share."
+            app:defaultValue="false" />
+        <Preference
+            app:layout="@layout/home_preference_row"
+            app:key="remote_touch_accessibility"
+            app:title="Remote touch accessibility service" />
+        <SwitchPreferenceCompat
+            app:layout="@layout/home_preference_row"
+            app:key="pref_unattended_access"
+            app:title="@string/unattended_access"
+            app:summary="@string/unattended_access_summary"
+            app:defaultValue="false" />
+        <Preference
+            app:layout="@layout/home_preference_row"
+            app:key="unattended_setup"
+            app:title="@string/unattended_setup" />
+        <Preference
+            app:layout="@layout/home_preference_row"
+            app:key="battery_optimization"
+            app:title="@string/battery_optimization" />
+        <Preference
+            app:layout="@layout/home_preference_row"
+            app:key="samsung_sleeping_apps"
+            app:title="@string/samsung_sleeping_apps"
+            app:summary="@string/samsung_sleeping_apps_summary" />
+        <Preference
+            app:layout="@layout/home_preference_row"
+            app:key="all_files_access"
+            app:title="@string/all_files_access" />
+        <SwitchPreferenceCompat
+            app:layout="@layout/home_preference_row"
+            app:key="pref_session_notification"
+            app:title="@string/session_notification"
+            app:summary="@string/session_notification_summary"
+            app:defaultValue="true" />
+        <Preference
+            app:layout="@layout/home_preference_row"
+            app:key="managed_session_policy"
+            app:title="Session policy" />
+    </PreferenceCategory>
+    <PreferenceCategory app:title="@string/settings_device_information" app:layout="@layout/home_preference_section">
+        <Preference
+            app:layout="@layout/home_preference_row"
+            app:icon="@drawable/ic_home_phone"
+            app:key="device_name"
+            app:title="@string/settings_device_name" />
+    </PreferenceCategory>
+    <PreferenceCategory app:title="@string/settings_application" app:layout="@layout/home_preference_section">
+        <Preference
+            app:layout="@layout/home_preference_row"
+            app:icon="@drawable/ic_home_globe"
+            app:key="about_app"
+            app:title="@string/about_mesh_agent" />
+    </PreferenceCategory>
+</PreferenceScreen>

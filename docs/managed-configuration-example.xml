@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Mesh Agent for Android: example managed configuration with every setting.
+
+    These values set up a fully unattended device. Every key is optional: leave one out and
+    the user chooses it in the app. A key you do set is locked in the app's Settings.
+    Replace the pairing link and device name before use.
+
+    If your MDM shows a form or asks for JSON instead of XML, use the same key names and values.
+-->
+<dict>
+    <!-- Text. Pairing link from your MeshCentral server. Also stops the user changing the server. -->
+    <key>ConnectionString</key>
+    <string>mc://mesh.example.com:443,SERVER_CERTIFICATE_HASH,DEVICE_GROUP_ID</string>
+
+    <!-- Text, up to 64 characters. Name shown in MeshCentral. -->
+    <key>DeviceName</key>
+    <string>Field Android 01</string>
+
+    <!-- Connect automatically and keep reconnecting. App default: false. -->
+    <key>AutoConnect</key>
+    <true/>
+
+    <!-- Start in the background after a restart. App default: false. Unattended access does this too. -->
+    <key>LaunchOnStartup</key>
+    <true/>
+
+    <!-- false removes the user's Disconnect option. App default: true.
+         Set ConnectionString and AutoConnect with it. -->
+    <key>AllowDisconnect</key>
+    <false/>
+
+    <!-- Allow screen sharing sessions at all. App default: true. -->
+    <key>AllowScreenSessions</key>
+    <true/>
+
+    <!-- Allow file sessions at all. App default: true. -->
+    <key>AllowFileSessions</key>
+    <true/>
+
+    <!-- Allow operators to tap, swipe and type. App default: false. -->
+    <key>AllowRemoteControl</key>
+    <true/>
+
+    <!-- Allow screen, control and file sessions with nobody at the device. App default: false.
+         A server that requires approval still asks. The Mesh Agent accessibility service must
+         also be turned on, which usually has to be done on the device. -->
+    <key>AllowUnattendedAccess</key>
+    <true/>
+
+    <!-- Accept file sessions without asking, even when unattended access is off. App default: false. -->
+    <key>AutoAcceptSessions</key>
+    <false/>
+
+    <!-- Show a notification while an operator is connected. App default: true. -->
+    <key>ShowActiveSessions</key>
+    <true/>
+
+    <!-- Show the screen sharing guide when the app opens. App default: false. -->
+    <key>ShowScreenSharingGuideOnLaunch</key>
+    <false/>
+</dict>

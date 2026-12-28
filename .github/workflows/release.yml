@@ -1,0 +1,97 @@
+# Creates a GitHub release when main moves to a new version.
+# Notes come from release-notes/<version>.md, or from the commits if that file doesn't exist.
+# The APK is attached once the four ANDROID_ signing secrets are set up in the repository.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Read the version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name=$(sed -nE 's/^[[:space:]]*versionName "([^"]+)".*/\1/p' app/build.gradle)
+          code=$(sed -nE 's/^[[:space:]]*versionCode ([0-9]+).*/\1/p' app/build.gradle)
+          if [ -z "$name" ] || [ -z "$code" ]; then
+            echo "::error::Could not read the version from app/build.gradle"
+            exit 1
+          fi
+
+          tag="v$name-$code"
+          new=true
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag already has a release."
+            new=false
+          fi
+          { echo "name=$name"; echo "tag=$tag"; echo "new=$new"; } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v5
+        if: steps.version.outputs.new == 'true' && env.HAS_KEY == 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v5
+        if: steps.version.outputs.new == 'true' && env.HAS_KEY == 'true'
+
+      - name: Build the signed app
+        if: steps.version.outputs.new == 'true' && env.HAS_KEY == 'true'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          VERSION: ${{ steps.version.outputs.name }}
+        run: |
+          set -euo pipefail
+          for value in ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!value}" ]; then
+              echo "::error::The $value secret is missing"
+              exit 1
+            fi
+          done
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/release.keystore"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
+          chmod +x ./gradlew
+          ./gradlew :app:testDebugUnitTest :app:assembleRelease --console=plain
+          mkdir -p "$RUNNER_TEMP/files"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/files/MeshAgent-$VERSION.apk"
+
+      - name: Create the release
+        if: steps.version.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.name }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -f "release-notes/$VERSION.md" ]; then
+            options=(--notes-file "release-notes/$VERSION.md")
+          else
+            options=(--generate-notes)
+          fi
+          if [ "$HAS_KEY" = true ]; then
+            options+=("$RUNNER_TEMP/files/MeshAgent-$VERSION.apk")
+          fi
+
+          # Uses the existing tag. If there isn't one, it is created on this commit.
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$VERSION" --latest "${options[@]}"

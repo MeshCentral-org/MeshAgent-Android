@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Font Awesome Free 7.3.1 by @fontawesome
+     Copyright 2026 Fonticons, Inc.
+     License: CC BY 4.0
+     https://fontawesome.com/license/free
+     Modified: combined, recolored and converted to VectorDrawable. -->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="384"
+    android:viewportHeight="384">
+
+    <group
+        android:translateX="-64"
+        android:translateY="-63">
+
+        <!-- Servers and globe -->
+        <group>
+
+            <!-- Transparent separation around cloud -->
+            <clip-path
+                android:pathData="M0,0H512V512H0Z M63,392A59,59 0 1,0 181,392A59,59 0 1,0 63,392Z" />
+
+            <clip-path
+                android:pathData="M0,0H512V512H0Z M135,358A77,77 0 1,0 289,358A77,77 0 1,0 135,358Z" />
+
+            <clip-path
+                android:pathData="M0,0H512V512H0Z M249,374A65,65 0 1,0 379,374A65,65 0 1,0 249,374Z" />
+
+            <clip-path
+                android:pathData="M0,0H512V512H0Z M335,394A57,57 0 1,0 449,394A57,57 0 1,0 335,394Z" />
+
+            <clip-path
+                android:pathData="M0,0H512V512H0Z M107,355V451H407V355Z" />
+
+            <clip-path
+                android:pathData="M0,0H512V394H0Z" />
+
+            <!-- Server towers -->
+            <group>
+
+                <!-- Transparent separation around globe -->
+                <clip-path
+                    android:pathData="M0,0H512V512H0Z M161,222A95,95 0 1,0 351,222A95,95 0 1,0 161,222Z" />
+
+                <!-- Left server -->
+                <group
+                    android:translateX="-142"
+                    android:translateY="56"
+                    android:scaleX="0.5625"
+                    android:scaleY="0.5625">
+
+                    <path
+                        android:fillColor="#FFFFFF"
+                        android:pathData="M432,32l96,0c26.5,0 48,21.5 48,48l0,352c0,26.5 -21.5,48 -48,48l-96,0c-26.5,0 -48,-21.5 -48,-48l0,-352c0,-26.5 21.5,-48 48,-48z
+                        m24,64c-13.3,0 -24,10.7 -24,24s10.7,24 24,24l48,0c13.3,0 24,-10.7 24,-24s-10.7,-24 -24,-24l-48,0z
+                        m0,96c-13.3,0 -24,10.7 -24,24s10.7,24 24,24l48,0c13.3,0 24,-10.7 24,-24s-10.7,-24 -24,-24l-48,0z
+                        m56,144a32,32 0 1,0 -64,0a32,32 0 1,0 64,0z" />
+
+                </group>
+
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M74,287.75h108v110h-108z" />
+
+                <!-- Right server -->
+                <group
+                    android:translateX="114"
+                    android:translateY="56"
+                    android:scaleX="0.5625"
+                    android:scaleY="0.5625">
+
+                    <path
+                        android:fillColor="#FFFFFF"
+                        android:pathData="M432,32l96,0c26.5,0 48,21.5 48,48l0,352c0,26.5 -21.5,48 -48,48l-96,0c-26.5,0 -48,-21.5 -48,-48l0,-352c0,-26.5 21.5,-48 48,-48z
+                        m24,64c-13.3,0 -24,10.7 -24,24s10.7,24 24,24l48,0c13.3,0 24,-10.7 24,-24s-10.7,-24 -24,-24l-48,0z
+                        m0,96c-13.3,0 -24,10.7 -24,24s10.7,24 24,24l48,0c13.3,0 24,-10.7 24,-24s-10.7,-24 -24,-24l-48,0z
+                        m56,144a32,32 0 1,0 -64,0a32,32 0 1,0 64,0z" />
+
+                </group>
+
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M330,287.75h108v110h-108z" />
+
+            </group>
+
+            <!-- Original Font Awesome globe -->
+            <group
+                android:translateX="176"
+                android:translateY="142"
+                android:scaleX="0.3125"
+                android:scaleY="0.3125">
+
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M351.9,280l-190.9,0c2.9,64.5 17.2,123.9 37.5,167.4 11.4,24.5 23.7,41.8 35.1,52.4 11.2,10.5 18.9,12.2 22.9,12.2s11.7,-1.7 22.9,-12.2c11.4,-10.6 23.7,-28 35.1,-52.4 20.3,-43.5 34.6,-102.9 37.5,-167.4z
+                    M160.9,232l190.9,0C349,167.5 334.7,108.1 314.4,64.6 303,40.2 290.7,22.8 279.3,12.2 268.1,1.7 260.4,0 256.4,0s-11.7,1.7 -22.9,12.2c-11.4,10.6 -23.7,28 -35.1,52.4 -20.3,43.5 -34.6,102.9 -37.5,167.4z
+                    m-48,0C116.4,146.4 138.5,66.9 170.8,14.7 78.7,47.3 10.9,131.2 1.5,232l111.4,0z
+                    M1.5,280c9.4,100.8 77.2,184.7 169.3,217.3 -32.3,-52.2 -54.4,-131.7 -57.9,-217.3L1.5,280z
+                    m398.4,0c-3.5,85.6 -25.6,165.1 -57.9,217.3 92.1,-32.7 159.9,-116.5 169.3,-217.3l-111.4,0z
+                    m111.4,-48C501.9,131.2 434.1,47.3 342,14.7 374.3,66.9 396.4,146.4 399.9,232l111.4,0z" />
+
+            </group>
+
+        </group>
+
+        <!-- Cloud -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M78,392A44,44 0 1,1 166,392A44,44 0 1,1 78,392Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M150,358A62,62 0 1,1 274,358A62,62 0 1,1 150,358Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M264,374A50,50 0 1,1 364,374A50,50 0 1,1 264,374Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M350,394A42,42 0 1,1 434,394A42,42 0 1,1 350,394Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M122,370H392V436H122Z" />
+
+    </group>
+
+</vector>
