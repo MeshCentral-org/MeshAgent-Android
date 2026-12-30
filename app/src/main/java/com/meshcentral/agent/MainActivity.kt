@@ -173,6 +173,12 @@ class MainActivity : AppCompatActivity() {
 
     // MARK: - Links from Notifications
     private fun openIntentUrl(intent: Intent) {
+        if (intent.getStringExtra("wake") == "1") {
+            intent.removeExtra("wake")
+            val repeated = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+            if (!repeated && isPairedServer(serverLink, intent.getStringExtra("shash"))) AgentController.acceptWakeRequest()
+            return
+        }
         val url = intent.getStringExtra("url") ?: return
         intent.removeExtra("url")
         if (url.lowercase().startsWith("2fa://")) {

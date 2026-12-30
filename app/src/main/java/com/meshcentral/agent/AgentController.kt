@@ -380,6 +380,7 @@ object AgentController {
             if (meshAgent !== agent) return@runOnMain
             if (agent.state == 1) connectionAlarm.schedule(CONNECT_TIMEOUT_MS)
             if (agent.state == 3) {
+                AgentNotifications.cancelWakeRequest(appContext)
                 connectionFailure = null
                 retryDelayMs = INITIAL_RETRY_DELAY_MS
                 connectionAlarm.schedule(KEEP_ALIVE_MS)
@@ -452,6 +453,28 @@ object AgentController {
         retryAlarm.cancel()
         retryDelayMs = INITIAL_RETRY_DELAY_MS
         retry.run()
+    }
+
+    // MARK: - When an Operator Wakes the Device
+    internal fun wakeUp() {
+        if (meshAgent != null) {
+            if (meshAgent?.state == 3) checkConnection()
+            return
+        }
+        // The user disconnected or connects by hand, so ask first.
+        if (!shouldAutoStart()) {
+            AgentNotifications.showWakeRequest(appContext)
+            return
+        }
+        stayAwake(CONNECT_AWAKE_MS)
+        if (g_retryTimer != null) retryConnectionNow() else toggleAgentConnection(false)
+        AgentConnectionService.sync(appContext)
+    }
+
+    // The user tapped the notification, so connect even if they disconnected before.
+    internal fun acceptWakeRequest() {
+        if (meshAgent != null || serverLink == null) return
+        if (g_retryTimer != null) retryConnectionNow() else toggleAgentConnection(true)
     }
 
     fun refreshInfo() {

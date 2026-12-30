@@ -18,6 +18,9 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
 
 
+internal fun isPairedServer(link: String?, hash: String?): Boolean =
+    hash != null && hash.length >= 12 && link?.split(',')?.getOrNull(1)?.startsWith(hash) == true
+
 // Handles push messages from the server, such as sign-in requests.
 class MeshFirebaseMessagingService : FirebaseMessagingService() {
     private val msgId = AtomicInteger()
@@ -37,12 +40,14 @@ class MeshFirebaseMessagingService : FirebaseMessagingService() {
 
         AgentController.init(this)
 
-        // Ignore messages without a server hash, and all messages if the app isn't paired.
-        if ((remoteMessage.data == null) || (remoteMessage.data["shash"] == null) || (serverLink == null) || (remoteMessage.data["shash"]!!.length < 12)) return;
+        // Make sure the message is from our server. Nothing matches if the app isn't paired.
+        if (!isPairedServer(serverLink, remoteMessage.data["shash"])) return
 
-        // Make sure the message is from our server.
-        var x : List<String> = serverLink!!.split(',')
-        if (!x[1].startsWith(remoteMessage.data["shash"]!!)) return;
+        // An operator wants this device to connect again.
+        if (remoteMessage.data["wake"] == "1") {
+            AgentController.runOnMain { AgentController.wakeUp() }
+            return
+        }
 
         // The message may include a link.
         var url : String? = null
