@@ -124,4 +124,7 @@
     <string name="link_request_title">Seite öffnen</string>
     <string name="link_request_body">%1$s möchte diese Seite öffnen: %2$s</string>
     <string name="link_unknown_sender">Ihr Support</string>
+    <string name="wake_request_channel">Verbindungsanfragen</string>
+    <string name="wake_request_title">Verbindungsanfrage</string>
+    <string name="wake_request_body">Ihr Support möchte sich verbinden. Tippen, um Mesh Agent zu öffnen und zu verbinden.</string>
 </resources>

@@ -20,6 +20,7 @@ internal object AgentNotifications {
     private const val SCREEN_REQUEST_CHANNEL = "mesh_agent_screen_share_requests"
     private const val FILE_REQUEST_CHANNEL = "file_requests"
     private const val LINK_CHANNEL = "chat_requests"
+    private const val WAKE_CHANNEL = "wake_requests"
     private const val SESSION_CHANNEL = "mesh_agent_session"
     private const val CONSENT_ID = 105
     private const val SESSION_ID = 107
@@ -27,6 +28,8 @@ internal object AgentNotifications {
     private const val SETUP_ID = 108
     private const val TOUCH_SERVICE_OFF_ID = 109
     private const val LINK_ID = 110
+    private const val WAKE_ID = 111
+    private const val WAKE_TIMEOUT_MS = 10 * 60_000L
 
     // MARK: - Building Notifications
     private fun post(context: Context, id: Int, notification: Notification) {
@@ -145,6 +148,30 @@ internal object AgentNotifications {
             .setAutoCancel(true)
             .build())
     }
+
+    // MARK: - Connection Requests
+    // An operator wants to connect, but the user has to agree first.
+    fun showWakeRequest(context: Context) {
+        val text = context.getString(R.string.wake_request_body)
+        val open = Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            .putExtra("wake", "1")
+            .putExtra("shash", serverLink?.split(',')?.getOrNull(1))
+        channel(context, WAKE_CHANNEL, context.getString(R.string.wake_request_channel), NotificationManager.IMPORTANCE_HIGH)
+        post(context, WAKE_ID, NotificationCompat.Builder(context, WAKE_CHANNEL)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.getString(R.string.wake_request_title))
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setContentIntent(PendingIntent.getActivity(context, WAKE_ID, open,
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setTimeoutAfter(WAKE_TIMEOUT_MS)
+            .setAutoCancel(true)
+            .build())
+    }
+
+    fun cancelWakeRequest(context: Context) = NotificationManagerCompat.from(context).cancel(WAKE_ID)
 
     // MARK: - Messages
     fun showMessage(context: Context, title: String?, body: String?, url: String?, id: Int = MESSAGE_ID) {

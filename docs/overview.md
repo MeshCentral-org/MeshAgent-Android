@@ -71,7 +71,14 @@ When an operator starts a chat, the server sends a link and the app opens it in 
 
 ### Push messages
 
-Messages arrive through Firebase Cloud Messaging and must match the paired server. They can carry a [sign-in request](two-factor-authentication.md), a notification, or one of the commands `flash`, `netinfo`, `sysinfo` and `vibrate`.
+Messages arrive through Firebase Cloud Messaging and must match the paired server. They can carry a [sign-in request](two-factor-authentication.md), a notification, one of the commands `flash`, `netinfo`, `sysinfo` and `vibrate`, or a request to connect again.
+
+An operator can use **Wake-up** in MeshCentral when the device is offline:
+
+- With Automatic Connection on, Mesh Agent connects again by itself.
+- If the user disconnected, or Automatic Connection is off, it shows a notification. Tapping it connects.
+- Some servers can only send messages with a notification. If the app is in the background, Android shows it and the user has to tap it.
+- It can't reach a device that is switched off, has no internet, or where the app was force stopped.
 
 ### Console commands
 
